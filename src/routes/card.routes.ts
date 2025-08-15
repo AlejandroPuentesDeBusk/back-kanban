@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { getCards,createCard, updateCard, moveCard, deleteCard } from '../controllers/card.controller.js';
+import { requireAuth } from '../middleware/auth.js';
+const r = Router();
+r.get('/', requireAuth, getCards);
+r.post('/', requireAuth, createCard);
+r.patch('/:id', requireAuth, updateCard);
+r.patch('/:id/move', requireAuth, moveCard);
+r.delete('/:id', requireAuth, deleteCard);
+export default r;
